@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #09091a;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(56, 232, 255, 0.28), transparent 65%),
+    radial-gradient(circle at 12% 30%, rgba(123, 47, 247, 0.42), transparent 45%),
+    radial-gradient(circle at 88% 75%, rgba(247, 37, 133, 0.35), transparent 48%),
+    linear-gradient(180deg, #09091a 0%, #11112B 50%, #1a0f3c 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-futttura {
+  font-family: 'Syne', sans-serif;
+}
+
+.title-chrome {
+  background: linear-gradient(90deg, #FFFFFF 0%, #38E8FF 35%, #B388FF 68%, #F72585 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(56, 232, 255, 0.35));
+}
+
+.lunar-eclipse {
+  position: fixed;
+  top: 115px;
+  right: 30px;
+  width: 320px;
+  height: 320px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, rgba(179, 136, 255, 0.20), rgba(17, 17, 43, 0.04) 62%, transparent 74%);
+  border: 2.5px solid rgba(179, 136, 255, 0.52);
+  box-shadow:
+    0 0 90px rgba(123, 47, 247, 0.55),
+    0 0 45px rgba(247, 37, 133, 0.35),
+    inset 0 0 60px rgba(56, 232, 255, 0.28);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatOrb 8s ease-in-out infinite;
+}
+
+.stage-beams {
+  position: fixed;
+  inset: 0;
+  background:
+    conic-gradient(from 195deg at 50% -10%, transparent 0deg, rgba(56, 232, 255, 0.16) 14deg, transparent 28deg),
+    conic-gradient(from 152deg at 50% -10%, transparent 0deg, rgba(247, 37, 133, 0.14) 12deg, transparent 26deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.panel-glow {
+  position: relative;
+  background: linear-gradient(155deg, rgba(32, 32, 74, 0.72), rgba(13, 13, 36, 0.88));
+  border: 1px solid rgba(56, 232, 255, 0.30);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+}
+
+.panel-glow-pink {
+  position: relative;
+  background: linear-gradient(155deg, rgba(48, 22, 76, 0.78), rgba(15, 13, 38, 0.90));
+  border: 1px solid rgba(247, 37, 133, 0.62);
+  box-shadow: 0 0 34px rgba(247, 37, 133, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(14px) scale(1.03); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.animate-pulse-soft {
+  animation: pulseGlow 2.2s infinite ease-in-out;
+}
+@keyframes driftFloat {
+  0%   { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0.18; }
+  50%  { transform: translateY(-28px) translateX(14px) rotate(18deg); opacity: 0.42; }
+  100% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0.18; }
+}
+.float-particle {
+  animation: driftFloat 7s ease-in-out infinite;
+}
